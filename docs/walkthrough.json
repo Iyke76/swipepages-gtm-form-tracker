@@ -5,7 +5,7 @@
  "sections": [
   [
    "Why SwipePages needs its own signal",
-   "<p>SwipePages marks a successful submission with a class on the form, so that's what the listener watches:</p><div class=\"bc-table\"><table><thead><tr><th>What happens</th><th>Signal</th><th>Result</th></tr></thead><tbody><tr><td>SwipePages accepts the lead</td><td><code>amp-form-submit-success</code> class</td><td><code>swipe_form_success</code>, method <code>confirmation_class</code></td></tr><tr><td>Redirect to a same-domain thank-you page</td><td>Matched to recent stored form data</td><td><code>swipe_form_success</code></td></tr><tr><td>Submission error</td><td><code>amp-form-submit-error</code> class</td><td><code>swipe_form_failed</code></td></tr><tr><td>Tatsu form or terms warning shows</td><td>Visible warning after interaction</td><td><code>swipe_form_failed</code></td></tr></tbody></table></div><p><a href=\"https://docs.swipepages.com/en/articles/6948855-how-to-track-form-submissions-using-google-tag-manager\" target=\"_blank\" rel=\"noopener\">SwipePages' own guide</a> uses GTM's Form Submission trigger with a CSS class you add to each form. It avoids a thank-you page and is quick to set up, but it doesn't cover failed submissions or contact data. If you only need a count, try that first. I needed contact data for Enhanced Conversions, and no per-form setup.</p>"
+   "<p>SwipePages confirms a lead in its own code, so that's what the listener watches:</p><div class=\"bc-table\"><table><thead><tr><th>What happens</th><th>Signal</th><th>Result</th></tr></thead><tbody><tr><td>SwipePages accepts the lead</td><td>SwipePages' success callback</td><td><code>swipe_form_success</code>, method <code>success_callback</code></td></tr><tr><td>An AMP page accepts the lead</td><td><code>amp-form-submit-success</code> class</td><td><code>swipe_form_success</code>, method <code>confirmation_class</code></td></tr><tr><td>Redirect to a same-domain thank-you page before the callback ran</td><td>Matched to a recently submitted form</td><td><code>swipe_form_success</code></td></tr><tr><td>Submission error</td><td><code>amp-form-submit-error</code> class</td><td><code>swipe_form_failed</code></td></tr><tr><td>Tatsu form or terms warning shows</td><td>Visible warning after interaction</td><td><code>swipe_form_failed</code></td></tr></tbody></table></div><p><a href=\"https://docs.swipepages.com/en/articles/6948855-how-to-track-form-submissions-using-google-tag-manager\" target=\"_blank\" rel=\"noopener\">SwipePages' own guide</a> uses GTM's Form Submission trigger with a CSS class you add to each form. It avoids a thank-you page and is quick to set up, but it doesn't cover failed submissions or contact data. If you only need a count, try that first. I needed contact data for Enhanced Conversions, and no per-form setup.</p>"
   ],
   [
    "Step 1: Add the listener tag",
@@ -21,7 +21,7 @@
   ],
   [
    "Step 4: Test, then publish",
-   "<ol><li>In <strong>Preview</strong>, load the landing page and expect <code>ec_tracker_initialized</code>.</li><li>Submit a labelled test lead. Expect one <code>swipe_form_success</code>, with <code>ec_detection_method</code> of <code>confirmation_class</code>.</li><li>Open the event and check the <code>ec_*</code> values, including that the phone variable reads <code>ec_phone</code>.</li><li>Confirm the main site's conversion didn't fire too.</li></ol><p>Then remove old click or thank-you conversions for this page.</p>"
+   "<ol><li>In <strong>Preview</strong>, load the landing page and expect <code>ec_tracker_initialized</code>.</li><li>Submit a labelled test lead. Expect one <code>swipe_form_success</code>, with <code>ec_detection_method</code> of <code>success_callback</code> (or <code>confirmation_class</code> on an AMP page).</li><li>Open the event and check the <code>ec_*</code> values, including that the phone variable reads <code>ec_phone</code>.</li><li>Confirm the main site's conversion didn't fire too.</li></ol><p>Then remove old click or thank-you conversions for this page.</p>"
   ],
   [
    "What to know",
@@ -29,7 +29,7 @@
   ],
   [
    "Frequently asked questions",
-   "<h3>Can I track SwipePages conversions without a thank-you page?</h3><p>Yes. The listener fires when SwipePages adds its success class to the form, so no redirect is needed.</p><h3>How do I keep landing page leads separate in Google Ads?</h3><p>Add a Page Hostname condition to the trigger, then give each hostname its own conversion action.</p>"
+   "<h3>Can I track SwipePages conversions without a thank-you page?</h3><p>Yes. The listener fires when SwipePages confirms the lead, so no redirect is needed.</p><h3>How do I keep landing page leads separate in Google Ads?</h3><p>Add a Page Hostname condition to the trigger, then give each hostname its own conversion action.</p>"
   ]
  ],
  "closing": "<p>If you'd rather have this installed and checked for you, I can help.</p>",
