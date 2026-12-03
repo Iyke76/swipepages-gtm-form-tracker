@@ -16,6 +16,7 @@ Click tracking counts validation failures, repeated clicks, and rage clicks. Tha
 | --- | --- |
 | `swipepages-form-tracker.js` | Raw JavaScript for GitHub, CDN, or custom hosting. Do not wrap this file in another `<script>` tag when loading by URL. |
 | `swipepages-form-tracker.gtm.html` | GTM Custom HTML paste-ready version. Includes the `<script>` wrapper. |
+| `swipepages-gtm-container.json` | Ready-made GTM container to import: listener, GA4 and Google Ads tags, triggers and variables. |
 
 ## Events
 
@@ -201,6 +202,25 @@ SwipePages notes:
 6. Submit a real SwipePages test form.
 7. Confirm `swipe_form_success` or `swipe_form_failed` appears in the dataLayer. Type into a field and close the tab to see `swipe_form_abandon`.
 8. Create GA4, server-side GTM, Meta CAPI, or Enhanced Conversions tags that listen for the events.
+
+## Import a ready-made GTM container
+
+`swipepages-gtm-container.json` holds the listener plus everything to use it, built for GTM's new tagging experience (Google Analytics and Google Ads destination tags, no legacy Google tag):
+
+- `cHTML - SwipePages form listener v3.5.0` on All Pages
+- `Google Analytics - GA4 stream` and `Google Ads - Account` destination tags on Initialization
+- GA4 events `generate_lead`, `form_failed` and `form_abandon` (no contact data sent to GA4)
+- `Google Ads - Lead conversion` with Enhanced Conversions from the `ec_*` keys and `ec_event_id` as the transaction ID
+- Custom Event triggers for the three events, Data Layer Variables and a User-Provided Data variable, all in one folder
+
+To use it:
+
+1. In GTM go to Admin, Import Container, and choose the file.
+2. Pick a new or existing workspace, choose **Merge**, then **Rename conflicting tags, triggers and variables**.
+3. Open the three `Const -` variables and enter your GA4 Measurement ID, Google Ads conversion ID (numbers only) and lead conversion label.
+4. If your container already has a Google Analytics or Google Ads tag for the same stream or account, delete the imported destination tag.
+5. In the container's Settings, turn on user-provided data so Enhanced Conversions can use the lead's details.
+6. Preview, submit a test form, then publish.
 
 ## Loading as raw JavaScript
 
